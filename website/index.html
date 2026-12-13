@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>使い方 | GoogleCalendarAutomation By Shion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">Calendar Sync by Shion</a>
+  <nav aria-label="メインメニュー">
+    <a href="index.html" aria-current="page">使い方</a>
+    <a href="privacy.html">プライバシーポリシー</a>
+    <a href="terms.html">利用規約</a>
+  </nav>
+</header>
+<main>
+<div class="hero">
+  <div>
+    <small>connpass × Google カレンダー</small>
+    <h1>参加した勉強会を、<br>カレンダーに残す。</h1>
+    <p>connpass の購読カレンダーから、指定した Google カレンダーに予定をコピーします。配信が終わったあとも、いつ、どこで、どんなイベントに参加したかを振り返れます。</p>
+    <a href="#process">同期の仕組みを見る ↓</a>
+  </div>
+  <figure aria-label="4月16日の勉強会を購読カレンダーから保存先にコピーする例">
+    <div class="ticket"><div class="date"><span>4月</span>16</div><div>技術勉強会<b>connpass の購読カレンダー</b></div></div>
+    <span class="arrow" aria-hidden="true">↓</span>
+    <div class="ticket"><div class="date"><span>4月</span>16</div><div>技術勉強会<b>Google カレンダーに保存</b></div></div>
+  </figure>
+</div>
+<h2 id="process">同期の仕組み</h2>
+<div class="steps">
+  <section>
+    <small>01 / 設定</small>
+    <h3>カレンダーを選ぶ</h3>
+    <p>運用者が同期元と保存先を指定し、手元の端末で Google アカウントへのアクセスを許可します。このサイトでのログインは不要です。</p>
+  </section>
+  <section>
+    <small>02 / 照合</small>
+    <h3>毎時、予定を照らし合わせる</h3>
+    <p>両方のカレンダーを読み取り、イベント ID などで同じ予定を探します。候補が複数ある場合は、誤って上書きしないよう同期を停止します。</p>
+  </section>
+  <section>
+    <small>03 / 保存</small>
+    <h3>予定を追加・更新する</h3>
+    <p>タイトル、日時、場所、説明を保存します。ゲスト一覧はコピーせず、招待メールも送りません。</p>
+  </section>
+</div>
+<h2>同期できなかった予定はどうなる？</h2>
+<p>購読カレンダーに残っていれば、次の同期で取り込めます。すでに配信が終わっている場合は、connpass の参加履歴を確認して手動で追加してください。保存済みの予定は、同期元から消えても残ります。</p>
+</main>
+<footer>
+  <span>Shion Ichikawa</span>
+  <a href="mailto:shion1305@gmail.com">お問い合わせ</a>
+</footer>
+</body>
+</html>

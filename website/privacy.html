@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>プライバシーポリシー | GoogleCalendarAutomation By Shion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">Calendar Sync by Shion</a>
+  <nav aria-label="メインメニュー">
+    <a href="index.html">使い方</a>
+    <a href="privacy.html" aria-current="page">プライバシーポリシー</a>
+    <a href="terms.html">利用規約</a>
+  </nav>
+</header>
+<main>
+<article>
+  <small>GoogleCalendarAutomation By Shion</small>
+  <h1>プライバシーポリシー</h1>
+  <p>Shion Ichikawa が個人で運用するカレンダー同期ツールです。この案内サイトにはアクセス解析やログインの機能はなく、サイトを閲覧してもカレンダーにはアクセスしません。</p>
+  <h2>Google カレンダーへのアクセス</h2>
+  <p>初期設定では、Google カレンダーを広く読み書きできる権限を求めます。同期処理は、指定した2つのカレンダーから照合のために予定を読み取り、保存先にだけ書き込みます。Gmail は読み取りません。</p>
+  <p>保存する情報は、予定のタイトル、説明、開始・終了日時、場所、重複を防ぐための識別子です。ゲスト一覧はコピーしません。保存先の共有設定によっては、説明に含まれるリンクなどが共有相手にも見える場合があります。</p>
+  <h2>利用目的と保管方法</h2>
+  <p>Google から取得したデータは、同期とその不具合の調査にのみ使用します。販売や広告への利用、AI モデルの学習には使用しません。Google API から取得した情報は、限定使用の要件を含む<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API サービスのユーザーデータ ポリシー</a>に従って取り扱います。</p>
+  <p>運用者は OAuth 認証情報を手元の端末と Vault に保管します。同期処理は Kubernetes Secret としてマウントされた認証情報を読み取ります。運用ログには、予定の ID、API エラー、処理件数が含まれる場合があり、運用環境のログ保存設定に従って保管します。</p>
+  <h2>アクセスの停止とデータの削除</h2>
+  <p><a href="https://myaccount.google.com/connections">Google アカウントの接続設定</a>でアクセス許可を取り消せます。保存済みの予定は残るため、同期を停止してから Google カレンダーで削除してください。保管中の認証情報や運用データの削除は、下記の窓口にご連絡ください。</p>
+</article>
+</main>
+<footer>
+  <span>Shion Ichikawa</span>
+  <a href="mailto:shion1305@gmail.com">お問い合わせ</a>
+</footer>
+</body>
+</html>
