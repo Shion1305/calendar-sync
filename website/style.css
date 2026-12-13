@@ -1,0 +1,35 @@
+*{box-sizing:border-box}
+:root{--ink:#162f32;--green:#006956;--rule:#cbd6cc}
+body{margin:0;background:#f7f8f2;color:var(--ink);font:16px/1.85 system-ui,"Hiragino Sans","Yu Gothic",sans-serif}
+body{line-break:strict;overflow-wrap:anywhere}
+header,main,footer{width:min(1100px,90%);margin:auto}
+header,nav,footer,.brand{display:flex;align-items:center;gap:1.35rem;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:1.45rem 0}
+header{border-bottom:1px solid var(--rule)}
+footer{border-top:1px solid var(--rule);font-size:.9rem;margin-top:5rem}
+a{color:var(--green);text-underline-offset:4px}
+nav a,.brand{text-decoration:none;color:var(--ink);font-weight:600}
+nav a{font-size:.92rem}
+nav a:hover,nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}
+.brand{gap:.65rem;font-weight:750;letter-spacing:-.04em}
+.brand:before{content:'↻';display:grid;place-items:center;background:var(--green);color:white;border-radius:9px;width:34px;height:34px;font:26px/1 system-ui}
+.hero{display:grid;grid-template-columns:1.24fr 1fr;gap:6%;align-items:center;padding:clamp(3rem,8vw,7rem) 0}
+small{color:var(--green);font:bold .78rem monospace;text-transform:uppercase;letter-spacing:.11em}
+h1,h2,h3,p{margin:0 0 1rem}
+h1{font-size:clamp(1.6rem,4.5vw,3.5rem);line-height:1.4;letter-spacing:-.035em;margin:.95rem 0 1.6rem}
+h2{letter-spacing:-.035em;line-height:1.5;margin-top:2.4rem}
+p{max-width:65ch;color:#435958}
+.hero p{font-size:1.075rem}
+figure{margin:0;background:#dcece2;padding:13% 10%;border-radius:1.6rem;background-image:radial-gradient(#b5cfc0 .8px,transparent .9px);background-size:14px 14px}
+.ticket{background:white;border:1px solid #bdcec4;border-radius:14px;padding:1.1rem;display:flex;align-items:center;gap:1rem;box-shadow:0 5px 0 #18353212;font-weight:650;line-height:1.45}
+.ticket:last-child{background:var(--ink);color:white}
+.date{background:#ffda99;border-radius:9px;padding:.45rem .88rem;color:var(--ink);font:700 1.45rem system-ui;text-align:center}
+.date span{display:block;font:700 .72rem monospace}
+.ticket b{display:block;font-size:.83rem;font-weight:400}
+.arrow{display:block;text-align:center;font-size:2rem;color:var(--green)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.steps section{border-top:1px solid var(--rule);padding-top:1.3rem}
+.steps h3{margin:.6rem 0;font-size:1.2rem}
+article{max-width:720px;margin:4rem auto}
+article h1{font-size:clamp(1.45rem,5vw,3rem)}
+@media(max-width:760px){.hero,.steps{grid-template-columns:1fr;gap:1.5rem}figure{padding:2rem 1.2rem}nav{gap:.75rem}nav a{font-size:.82rem}.hero h1{font-size:clamp(1.45rem,8.3vw,3rem)}.ticket{padding:.8rem;gap:.65rem}.ticket b{font-size:.75rem}footer{margin-top:3rem}article{margin:2.5rem auto}}
