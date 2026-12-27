@@ -21,28 +21,39 @@ jobs:
     runs-on: ubuntu-latest
     concurrency:
       group: calendar-sync-image-${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && github.ref || github.run_id }}
+      # A slower test run for an older commit must not cancel the pending head build.
+      queue: max
     permissions:
       contents: read
       id-token: write
     steps:
       - uses: actions/checkout@v7
+      - name: Check the default branch before publishing to Harbor
+        id: head
+        if: github.event_name != 'pull_request'
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        shell: bash
+        run: |
+          [[ "$GITHUB_REF" == "refs/heads/$DEFAULT_BRANCH" ]] || exit 0
+          head_sha=$(git ls-remote --exit-code origin "$GITHUB_REF" | cut -f1)
+          echo "sha=$head_sha" >> "$GITHUB_OUTPUT"
       - uses: Shion1305/k8s-GitOps/.github/actions/harbor-build-push@5f5f0e098b2b8753e27ca85e177e3ea4f9646072
         id: image
         with:
           image: harbor.shion1305.com/shion1305/calendar-sync
-          push: ${{ github.event_name != 'pull_request' }}
+          # Other images can evict the deployed release under Harbor's retention policy.
+          push: ${{ steps.head.outputs.sha == github.sha }}
       - name: Publish latest from the current default branch
-        if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        if: steps.head.outputs.sha == github.sha
         shell: bash
         env:
           IMAGE_REF: ${{ steps.image.outputs.ref }}
         run: |
+          # The branch may have moved while the image was built and signed.
           head_sha=$(git ls-remote --exit-code origin "$GITHUB_REF" | cut -f1)
           if [[ "$GITHUB_SHA" == "$head_sha" ]]; then
             crane tag "$IMAGE_REF" latest
             test "$(crane digest "${IMAGE_REF%@*}:latest")" = "${IMAGE_REF#*@}"
           fi
-      - if: github.event_name != 'pull_request'
-        env:
-          IMAGE_REF: ${{ steps.image.outputs.ref }}
-        run: printf '%s\n' "$IMAGE_REF" >> "$GITHUB_STEP_SUMMARY"
+          printf '%s\n' "$IMAGE_REF" >> "$GITHUB_STEP_SUMMARY"

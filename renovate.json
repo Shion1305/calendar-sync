@@ -1,6 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
+  "gitIgnoredAuthors": [
+    "/^252615440\\+renovate-by-shion1305\\[bot\\]@users\\.noreply\\.github\\.com$/"
+  ],
   "vulnerabilityAlerts": {
     "automerge": true,
     "platformAutomerge": false
