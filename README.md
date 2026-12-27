@@ -65,11 +65,21 @@ docker run --rm \
   --token /secrets/token.json --dry-run
 ```
 
-CI tests every push/PR. Repository branch pushes and manual runs publish
-commit-SHA tags to Harbor using the shared GitOps build action and GitHub
-OIDC/Vault authentication, then sign the image. PR runs only validate builds.
-After signing, CI also tags the current default branch image as `latest`.
+CI tests and builds images for every branch push and PR. Only pushes and
+manual runs at the tip of the default branch publish to Harbor. This keeps
+branch builds from displacing the deployed image under Harbor's retention
+policy. The shared GitOps action authenticates via GitHub OIDC and Vault,
+publishes a commit-SHA tag and signs the image. CI then checks the branch
+tip again before tagging the signed digest as `latest` and verifying the tag.
 The calendar-sync CronJob in `Shion1305/k8s-GitOps` pulls that tag for each run.
+
+## Dependency updates
+
+Renovate automatically merges fixes for GitHub vulnerability alerts after CI
+passes. Routine updates still require a manual merge. GitHub records the
+Renovate App's email on its commits, which differs from the self-hosted
+runner's configured Git author. `gitIgnoredAuthors` lets Renovate recognize
+those commits while still detecting edits by other contributors.
 
 ## Validation
 
